@@ -8,13 +8,16 @@
     body { display:flex; align-items:center; justify-content:center; min-height:100vh;
            font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
            background: linear-gradient(180deg,#eaf7ee,#dff0e6); margin:0; }
-    .box { background:#fff; padding:24px; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.08);
-          width:320px; text-align:center; }
+    .box { background:#fff; padding:24px; border-radius:12px;
+           box-shadow:0 8px 30px rgba(0,0,0,.08);
+           width:340px; text-align:center; }
     input { width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #ddd; }
-    button { width:100%; padding:10px; margin-top:8px; border-radius:8px; border:none; cursor:pointer;
-             font-weight:600; background:#2f9e44; color:#fff; }
+    button { width:100%; padding:10px; margin-top:8px; border-radius:8px; border:none;
+             cursor:pointer; font-weight:600; background:#2f9e44; color:#fff; transition:0.2s; }
+    button:hover { background:#228b3c; }
     .error { color:#c22; font-size:14px; margin-top:8px; min-height:18px; }
-    small { color:#666; display:block; margin-top:6px; }
+    a { display:block; margin-top:10px; font-size:14px; color:#2f9e44; text-decoration:none; }
+    a:hover { text-decoration:underline; }
   </style>
 </head>
 <body>
@@ -24,21 +27,27 @@
     <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
     <button id="btn">Login</button>
     <p id="error" class="error"></p>
-    <small>Demo credentials: <strong>admin / 1234</strong></small>
+    <a href="register.html">New user? Register here</a>
   </div>
 
   <script>
     document.getElementById('btn').addEventListener('click', login);
+
     function login() {
       const u = document.getElementById('username').value.trim();
       const p = document.getElementById('password').value;
       const e = document.getElementById('error');
 
-      if (u === 'admin' && p === '1234') {
+      // Get saved users from localStorage
+      const users = JSON.parse(localStorage.getItem('plants_users')) || {};
+
+      if (u in users && users[u] === p) {
         localStorage.setItem('plants_logged_in', 'true');
-        location.href = 'index.html';
+        localStorage.setItem('plants_user', u);
+        alert("Welcome, " + u + "! 🌿");
+        location.href = 'index.html'; // Redirect to homepage
       } else {
-        e.textContent = 'Invalid username or password';
+        e.textContent = '❌ Invalid username or password';
       }
     }
   </script>
